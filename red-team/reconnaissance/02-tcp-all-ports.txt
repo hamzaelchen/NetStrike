@@ -1,0 +1,9 @@
+# Nmap 7.99 scan initiated Sat Nov 14 11:13:42 2026 as: /usr/lib/nmap/nmap -sS -p- -n -oN /home/kali/netstrike/recon/02-tcp-all-ports.txt 192.168.56.20
+Nmap scan report for 192.168.56.20
+Host is up (0.00082s latency).
+Not shown: 65534 closed tcp ports (reset)
+PORT   STATE SERVICE
+22/tcp open  ssh
+MAC Address: 00:0C:29:C4:91:20 (VMware)
+
+# Nmap done at Sat Nov 14 11:13:46 2026 -- 1 IP address (1 host up) scanned in 3.94 seconds

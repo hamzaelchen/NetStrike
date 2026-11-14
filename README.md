@@ -14,7 +14,7 @@ Work in progress (7-day build). Only what is checked below has been implemented 
 | Day | Topic | Status |
 |---|---|---|
 | 1 | Isolated network infrastructure | Done, evidence in [docs/network-setup.md](docs/network-setup.md) |
-| 2 | Reconnaissance (Nmap, Wireshark) | Not started |
+| 2 | Reconnaissance (Nmap, Wireshark) | Done, report in [red-team/reconnaissance](red-team/reconnaissance/reconnaissance-report.md) |
 | 3 | Controlled attack simulation (DVWA, SSH) | Not started |
 | 4 | Traffic analysis and IDS (Suricata) | Not started |
 | 5 | Security dashboard (FastAPI, React, SQLite) | Not started |
