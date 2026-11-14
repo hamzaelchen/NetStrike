@@ -18,14 +18,15 @@
 - [x] Isolation verified (no default route, Internet and host unreachable)
 - [x] Snapshots `day1-network-ok` on both VMs (reported by the student, not independently checked)
 - [x] Git repository initialized, first commit `48bbde7`
+- [x] Documentation committed (`a788137`) and pushed to GitHub (`hamzaelchen/NetStrike`)
+- [x] Target hostname corrected to `netstrike-target`, persistent after reboot
+- [x] GitHub repository confirmed Private (to be made public on Day 7)
+- [x] SSH from Kali to target works (`ssh labadmin@192.168.56.20`, `systemctl is-active ssh` = active)
 
 ## Remaining tasks (Day 1)
 
-- [ ] Commit `README.md`, `PROJECT_PROGRESS.md`, `docs/network-setup.md`
-- [ ] Create the GitHub repository and push
-- [ ] Fix target hostname typo (`netstrik-target`)
-- [ ] Day 1 quiz
-- [ ] Write `docs/networking-notes.md` (IPv4, masks, gateway, ARP, routing) - not started
+- [ ] Day 1 quiz - postponed to the end of the project (7 questions: mask, gateway, ARP, error messages, ICMP, hash, SSH host key)
+- [ ] `docs/networking-notes.md` - to be written from the quiz answers
 
 ## Problems encountered and solutions
 
@@ -40,6 +41,7 @@
 
 ## Commands learned
 
+- `ssh user@host`, `hostnamectl set-hostname`, `systemctl is-active ssh`
 - `ip -br a`, `ip route`, `ip neigh show`, `ip -br link show eth0`
 - `ping -c 4 <ip>`, `ping -w 2`
 - `nmcli connection show`, `nmcli connection modify ... ipv4.method manual ipv4.addresses ...`, `nmcli connection up`
@@ -58,6 +60,7 @@
 ## Git commits
 
 - `48bbde7` chore: add .gitignore for secrets and VM images
+- `a788137` docs: add README, progress log and network setup evidence
 
 ## Next steps
 
