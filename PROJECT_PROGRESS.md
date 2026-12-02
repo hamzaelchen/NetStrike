@@ -2,8 +2,8 @@
 
 ## Current status
 
-- **Day:** 2 - Network reconnaissance
-- **Phase:** reconnaissance done, report written; Day 1 quiz and notes postponed
+- **Day:** 3 - Controlled attack simulation (DVWA, SQL Injection, SSH brute force)
+- **Phase:** DVWA installed, isolation re-verified, both attack scenarios executed and documented; Day 1 quiz and notes still postponed
 
 ## Completed tasks
 
@@ -35,6 +35,24 @@
 - [x] Host-log vs network correlation (port 39360)
 - [x] Report: `red-team/reconnaissance/reconnaissance-report.md`
 
+## Completed tasks (Day 3)
+
+- [x] VM lab relocated from drive `E:` to drive `D:` (SAROKH) without losing VM identity (MAC/UUID preserved via "I moved it") or breaking `netstrike-lab` network isolation
+- [x] Network isolation re-verified after the move (no default route, `8.8.8.8` unreachable)
+- [x] DVWA installed on `NetStrike-Target`: Apache2, PHP, MariaDB, `allow_url_include`/`display_errors` enabled, DVWA database initialized via `setup.php`
+- [x] Target temporarily bridged to NAT for package downloads only, then fully reverted to the isolated `netstrike-lab` segment, with isolation re-verified after reverting (netplan backup/restore, `pvnID` match confirmed)
+- [x] Nmap full TCP scan (before/after) to document the change in attack surface once DVWA/Apache was exposed
+- [x] SQL Injection scenario executed against DVWA (Low security): boolean-based bypass (`' or '0'='0`) and UNION-based extraction of the `users` table (`UNION SELECT user, password FROM users -- -`); unsalted MD5 hashes revealed two accounts sharing the same password
+- [x] Apache `access.log` correlated line-by-line with each injection payload sent
+- [x] SSH brute-force scenario executed with Hydra from Kali against the target's `labadmin` account, using a short custom wordlist (`~/passlist.txt`); 0 valid passwords found (the real password was not in the list)
+- [x] `/var/log/auth.log` correlated with the Hydra attempts (`unix_chkpwd`, `sshd-session` failures, PAM failure count), confirming no `fail2ban`/rate-limiting is in place on the target
+- [x] Two Markdown reports written and committed to GitHub: `red-team/sql-injection/sql-injection-report.md` and `red-team/ssh-bruteforce/ssh-bruteforce-report.md`
+- [x] `README.md` status table updated to mark Day 3 as done with links to both reports
+
+## Remaining tasks (Day 3)
+
+- [ ] Restore DVWA security level back to "impossible" and cleanly power down both lab VMs to close out Day 3 (to confirm with the student before doing this)
+
 ## Remaining tasks (Day 2)
 
 - [ ] Commit and push the Day 2 evidence and report
@@ -58,6 +76,11 @@
 | Target: `Network is unreachable` | Mistyped address (192.168.50.10, 192.168.55.10) | Typed the correct address 192.168.56.10 |
 | Git `dubious ownership` | Drive does not record file ownership | `git config --global --add safe.directory D:/Lab-SOC/NetStrike` |
 | Forgotten target login | Username not remembered | Username was `labadmin`; second attempt succeeded |
+| Garbled login typing after moving VMs to drive `D:` | AZERTY host keyboard vs QWERTY-expecting VM session | Retried with the correct layout; password recalled by the student |
+| VM console appeared to lose keyboard focus during the Day 3 log check | Unclosed/smart quotes in a manually typed `grep` command, not an actual focus loss | Retyped the command without quotes (not needed for a single word): `sudo grep labadmin /var/log/auth.log \| tail -10` |
+| Wrong Apache log path typed repeatedly | `/var/log/apache/access.log` instead of `/var/log/apache2/access.log` | Pointed out the missing "2" in the path |
+| VM kernel soft lockup (`CPU#1 stuck`) on the target console | Host resource contention from several VMs running at once | Resumed the paused VM from VMware's toolbar; resolved on its own |
+| PowerShell commands failed (`sudo`/`ssh`/`mkdir`/`git` errors) | Run from `C:\WINDOWS\system32`, outside any git repo, with the placeholder `<chemin_du_fichier>` typed literally | Explained each cause; moved the GitHub file additions to direct browser automation instead of manual terminal steps |
 
 ## Commands learned
 
@@ -73,6 +96,8 @@
 - `Get-FileHash <iso> -Algorithm SHA256` (PowerShell)
 - `Select-String -Path <vmx> -Pattern ...` (PowerShell)
 - `git init -b main`, `git add`, `git commit -m`, `git log --oneline`, `git status`
+- `hydra -l <user> -P <wordlist> ssh://<ip> -t 1 -f`
+- `grep <user> /var/log/auth.log`, `tail -10`
 
 ## Concepts understood
 
@@ -81,13 +106,18 @@
 - ARP resolves an IP to a MAC before any IP packet is sent on the local network
 - Hash identity proves integrity, not authenticity (GPG signature gives authenticity)
 - Full clone vs linked clone
+- "I moved it" vs "I copied it" in VMware preserves the VM's MAC address and UUID
+- SQL Injection: boolean-based bypass vs UNION-based data extraction; unsalted MD5 hashes let identical passwords be spotted by comparing hash values
+- Brute force resistance depends on rate-limiting (fail2ban, MaxAuthTries), not just password strength
 
 ## Git commits
 
 - `48bbde7` chore: add .gitignore for secrets and VM images
 - `a788137` docs: add README, progress log and network setup evidence
+- Add SQL Injection attack report for DVWA
+- Add SSH brute force attack report
+- Update status of controlled attack simulation
 
 ## Next steps
 
-- Finish Day 1 (see remaining tasks), then wait for approval before Day 2
-- Day 2: TCP/UDP, three-way handshake, Nmap, Wireshark, reconnaissance report
+- Day 4: traffic analysis and intrusion detection with Suricata
