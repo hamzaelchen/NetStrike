@@ -17,7 +17,7 @@ Work in progress (7-day build). Only what is checked below has been implemented 
 | 2 | Reconnaissance (Nmap, Wireshark) | Done, report in [red-team/reconnaissance](red-team/reconnaissance/reconnaissance-report.md) |
 | 3 | Controlled attack simulation (DVWA, SSH) | Done, reports in [red-team/sql-injection](red-team/sql-injection/sql-injection-report.md) and [red-team/ssh-bruteforce](red-team/ssh-bruteforce/ssh-bruteforce-report.md) |
 | 4 | Traffic analysis and IDS (Suricata) | Done, report in [blue-team/suricata-ids](blue-team/suricata-ids/suricata-ids-report.md) |
-| 5 | Security dashboard (FastAPI, React, SQLite) | Not started |
+| 5 | Security dashboard (FastAPI, React, SQLite) | Done, see [docs/day5-dashboard.md](docs/day5-dashboard.md) |
 | 6 | Defense and incident response | Not started |
 | 7 | Testing, documentation, report | Not started |
 
@@ -43,8 +43,8 @@ docs/             architecture and setup documentation
 infrastructure/   hypervisor, network and firewall configuration
 red-team/         reconnaissance and attack simulations
 blue-team/        Suricata, packet analysis, incident response
-backend/          FastAPI service (planned)
-frontend/         React dashboard (planned)
+backend/          FastAPI service (Suricata alerts API)
+frontend/         React dashboard (Suricata alerts, Vite)
 scripts/          helper scripts
 reports/          assessment reports
 screenshots/      evidence

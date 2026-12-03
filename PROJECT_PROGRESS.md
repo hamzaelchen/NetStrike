@@ -147,6 +147,45 @@
 - `Add Suricata IDS report for intrusion detection setup` — `blue-team/suricata-ids/` report and evidence images
 - `Update traffic analysis status to 'Done' in README`
 
+- Day 5 completed — see update below.
+
+## Day 5 update — Security dashboard (FastAPI, React, SQLite)
+
+- **Day:** 5 - Security dashboard (FastAPI, React, SQLite) — Done
+- **Phase:** Built a dashboard displaying Suricata alerts only (scope chosen deliberately over a full
+  multi-day recap), backed by a SQLite database fed from Suricata's `eve.json`
+
+### Completed tasks (Day 5)
+
+- [x] Backend (`backend/`): FastAPI app (`app/main.py`) exposing `GET /api/alerts` (filterable by
+  severity, source IP, signature substring; paginated) and `GET /api/stats` (totals by severity,
+  top signatures, alerting source IPs)
+- [x] SQLite schema and connection helper (`app/database.py`) — table `alerts` with a uniqueness
+  constraint to make re-imports idempotent
+- [x] Ingestion script (`app/ingest.py`) that parses a Suricata `eve.json` file line by line and
+  loads every `event_type: alert` record into the database; reusable on any future export
+- [x] Seeded `backend/data/sample_eve.json` with the real alert events captured during Day 4
+  (Nmap scan, SSH brute-force detection, SQL injection detection) in proper eve.json format, so the
+  dashboard has genuine data to display without re-running the lab
+- [x] Frontend (`frontend/`): React + Vite app — KPI cards, severity breakdown, top-signatures and
+  source-IP bar charts, and a filterable/paginated alert table (`src/App.jsx` and
+  `src/components/`)
+- [x] Backend tested standalone (ingestion + both endpoints returning correct data) before handing
+  off; frontend production build verified (`vite build`) before handing off
+- [x] Documented the architecture and the data-flow constraint (isolated lab VM has no network path
+  to the dashboard, so alerts are exported/ingested manually rather than streamed live) in
+  `docs/day5-dashboard.md`
+- [x] `README.md` status table and repository layout updated for Day 5
+
+### Git commits (Day 5)
+
+- `Add Day 5 security dashboard (FastAPI + React + SQLite)` — `backend/`, `frontend/`,
+  `docs/day5-dashboard.md`
+
 ## Next steps (updated)
 
-- Day 5: security dashboard (FastAPI, React, SQLite).
+- Day 6: defense and incident response.
+- Day 7: testing, documentation, final report, make the repository public.
+- Optional follow-up: ingest a full real `eve.json` export from NetStrike-Target (instead of the
+  Day 4 sample) once a transfer path (e.g. a VMware shared folder) is set up.
+- Remaining from Day 1: the networking quiz and `docs/networking-notes.md` are still outstanding.
