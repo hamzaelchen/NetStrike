@@ -121,3 +121,32 @@
 ## Next steps
 
 - Day 4: traffic analysis and intrusion detection with Suricata
+
+- Day 4 completed — see update below.
+
+## Day 4 update — Traffic analysis and IDS (Suricata)
+
+- **Day:** 4 - Traffic analysis and intrusion detection (Suricata) — Done
+- **Phase:** Suricata installed and configured on NetStrike-Target, all three Day 3 attack classes (Nmap scan, SSH brute force, SQL injection) successfully detected
+
+### Completed tasks (Day 4)
+
+- [x] Suricata 8.0.3 installed on `NetStrike-Target` (temporary NAT adapter added for `apt`, then removed afterward)
+- [x] Configured capture interface `ens33` (af-packet mode) in `/etc/suricata/suricata.yaml`
+- [x] Downloaded and loaded Emerging Threats Open ruleset via `suricata-update` (69,611 rules, 53,634 enabled)
+- [x] Suricata started and enabled as a systemd service, logging to `/var/log/suricata/` (`eve.json`, `fast.log`, `stats.log`)
+- [x] Identified and fixed a `HOME_NET` misconfiguration: with `HOME_NET` set to the whole lab subnet (`192.168.56.0/24`), the attacker (Kali) was itself inside `HOME_NET`, so `$EXTERNAL_NET`-scoped rules (e.g. SSH brute-force detection) never matched; corrected by scoping `HOME_NET` to the protected host only (`192.168.56.20/32`)
+- [x] Replayed the Nmap scan from Kali — detected (`ET SCAN Possible Nmap User-Agent Observed`, Priority 1)
+- [x] Replayed the Hydra SSH brute-force attack — detected after the `HOME_NET` fix (`ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack`, Priority 1), plus continuous low-level `SSH invalid banner` alerts during the attack
+- [x] Replayed the SQL injection (UNION SELECT) against DVWA (security level temporarily lowered to "Low", then restored to "Impossible" afterward) — detected (`ET WEB_SERVER SELECT USER SQL Injection Attempt in URI`)
+- [x] Report written and committed to GitHub: `blue-team/suricata-ids/suricata-ids-report.md`, with evidence screenshots for all three detections and the `HOME_NET` fix
+- [x] `README.md` status table updated to mark Day 4 as done with a link to the report
+
+### Git commits (Day 4)
+
+- `Add Suricata IDS report for intrusion detection setup` — `blue-team/suricata-ids/` report and evidence images
+- `Update traffic analysis status to 'Done' in README`
+
+## Next steps (updated)
+
+- Day 5: security dashboard (FastAPI, React, SQLite).
