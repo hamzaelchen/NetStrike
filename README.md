@@ -9,7 +9,7 @@ A small, isolated corporate-network lab used to practice a complete Purple Team 
 
 ## Status
 
-Work in progress (7-day build). Only what is checked below has been implemented and verified.
+7-day build, complete. See [docs/final-report.md](docs/final-report.md) for the full narrative summary.
 
 | Day | Topic | Status |
 |---|---|---|
@@ -19,7 +19,7 @@ Work in progress (7-day build). Only what is checked below has been implemented 
 | 4 | Traffic analysis and IDS (Suricata) | Done, report in [blue-team/suricata-ids](blue-team/suricata-ids/suricata-ids-report.md) |
 | 5 | Security dashboard (FastAPI, React, SQLite) | Done, see [docs/day5-dashboard.md](docs/day5-dashboard.md) |
 | 6 | Defense and incident response | Done, report in [blue-team/incident-response](blue-team/incident-response/incident-response-report.md) |
-| 7 | Testing, documentation, report | Not started |
+| 7 | Testing, documentation, report | Done, see [docs/final-report.md](docs/final-report.md) |
 
 Progress log: [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md)
 

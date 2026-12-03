@@ -2,8 +2,8 @@
 
 ## Current status
 
-- **Day:** 3 - Controlled attack simulation (DVWA, SQL Injection, SSH brute force)
-- **Phase:** DVWA installed, isolation re-verified, both attack scenarios executed and documented; Day 1 quiz and notes still postponed
+- **Day:** 7 - Testing, documentation, final report — Done
+- **Phase:** All 7 days complete. Final report written, Day 1 quiz answered, repository documentation finalized.
 
 ## Completed tasks
 
@@ -51,17 +51,17 @@
 
 ## Remaining tasks (Day 3)
 
-- [ ] Restore DVWA security level back to "impossible" and cleanly power down both lab VMs to close out Day 3 (to confirm with the student before doing this)
+- [x] Restore DVWA security level back to "impossible" and cleanly power down both lab VMs to close out Day 3
 
 ## Remaining tasks (Day 2)
 
-- [ ] Commit and push the Day 2 evidence and report
-- [ ] Wireshark screenshots for `screenshots/` (optional)
+- [x] Commit and push the Day 2 evidence and report
+- [ ] Wireshark screenshots for `screenshots/` (optional, not done — reconnaissance report stands on its own)
 
 ## Remaining tasks (Day 1)
 
-- [ ] Day 1 quiz - postponed to the end of the project (7 questions: mask, gateway, ARP, error messages, ICMP, hash, SSH host key)
-- [ ] `docs/networking-notes.md` - to be written from the quiz answers
+- [x] Day 1 quiz answered (7 questions: mask, gateway, ARP, error messages, ICMP, hash, SSH host key)
+- [x] `docs/networking-notes.md` written from the quiz answers, grounded in the lab's actual setup
 
 ## Problems encountered and solutions
 
@@ -223,11 +223,42 @@
   report and screenshots
 - `Mark Day 6 defense and incident response as done in README`
 
-## Next steps (updated)
+- Day 7 completed — see update below.
 
-- Day 7: testing, documentation, final report, make the repository public.
-- Possible Day 6 follow-up: add a UFW default-deny policy once an out-of-band console recovery
-  plan is documented, and/or make `bantime` incremental for repeat offenders.
-- Optional follow-up: ingest a full real `eve.json` export from NetStrike-Target (instead of the
-  Day 4 sample) once a transfer path (e.g. a VMware shared folder) is set up.
-- Remaining from Day 1: the networking quiz and `docs/networking-notes.md` are still outstanding.
+## Day 7 update — Testing, documentation, final report
+
+- **Day:** 7 - Testing, documentation, final report — Done
+- **Phase:** Project wrap-up: answered the postponed Day 1 quiz, wrote a consolidated final
+  report tying all 6 days together, cleaned up stale checklist items left over from earlier days,
+  and prepared the repository to go public
+
+### Completed tasks (Day 7)
+
+- [x] Day 1 networking quiz answered and written up in `docs/networking-notes.md` (subnet mask,
+  default gateway, ARP, "Destination Host Unreachable" vs "Network is unreachable", ICMP, hashing
+  — illustrated with the unsalted-MD5 finding from Day 3 — and SSH host keys), grounded in this
+  lab's own IPs and events rather than kept purely abstract
+- [x] Final report written: `docs/final-report.md` — a day-by-day narrative summary (Days 1-6),
+  5 key findings/lessons learned (detection vs defense, silent rule misconfiguration, unsalted
+  hashing as a demonstrable weakness, isolation re-verification discipline, tooling quirks), and
+  possible next steps
+- [x] Closed out stale leftover checklist items from earlier days: Day 3's DVWA
+  reset/VM-shutdown item, Day 2's commit/push item, and Day 1's quiz/notes item — all confirmed
+  done and checked off
+- [x] `README.md` status table updated to mark Day 7 as done, linking the final report; the
+  "Work in progress" status line replaced with a completion statement
+
+### Git commits (Day 7)
+
+- `Add Day 1 networking quiz notes and final project report`
+- `Mark Day 7 as done in README and close out stale checklist items`
+
+## Next steps (after the 7-day build)
+
+- Make the GitHub repository public (confirmed with the student before doing this).
+- Possible follow-up: add a UFW default-deny policy once an out-of-band console recovery plan is
+  documented, and/or make `bantime` incremental for repeat offenders.
+- Possible follow-up: ingest a full real `eve.json` export from NetStrike-Target (instead of the
+  Day 4/5 sample) once a transfer path (e.g. a VMware shared folder) is set up.
+- Possible follow-up: feed fail2ban's ban events into the Day 5 dashboard as an "active defenses"
+  panel.
