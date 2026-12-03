@@ -18,7 +18,7 @@ Work in progress (7-day build). Only what is checked below has been implemented 
 | 3 | Controlled attack simulation (DVWA, SSH) | Done, reports in [red-team/sql-injection](red-team/sql-injection/sql-injection-report.md) and [red-team/ssh-bruteforce](red-team/ssh-bruteforce/ssh-bruteforce-report.md) |
 | 4 | Traffic analysis and IDS (Suricata) | Done, report in [blue-team/suricata-ids](blue-team/suricata-ids/suricata-ids-report.md) |
 | 5 | Security dashboard (FastAPI, React, SQLite) | Done, see [docs/day5-dashboard.md](docs/day5-dashboard.md) |
-| 6 | Defense and incident response | Not started |
+| 6 | Defense and incident response | Done, report in [blue-team/incident-response](blue-team/incident-response/incident-response-report.md) |
 | 7 | Testing, documentation, report | Not started |
 
 Progress log: [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md)

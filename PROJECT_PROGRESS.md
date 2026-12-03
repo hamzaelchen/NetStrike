@@ -182,10 +182,52 @@
 - `Add Day 5 security dashboard (FastAPI + React + SQLite)` — `backend/`, `frontend/`,
   `docs/day5-dashboard.md`
 
+- Day 6 completed — see update below.
+
+## Day 6 update — Defense and incident response
+
+- **Day:** 6 - Defense and incident response — Done
+- **Phase:** Closed the detection -> response gap left open since Day 4: fail2ban now
+  automatically bans an attacker IP after repeated failed SSH logins, and the containment was
+  verified both server-side and from the attacker's own terminal
+
+### Completed tasks (Day 6)
+
+- [x] fail2ban installed on `NetStrike-Target` (temporary NAT adapter added, then removed
+  afterward, same pattern as Day 4)
+- [x] `[sshd]` jail configured in `/etc/fail2ban/jail.local` (`backend = systemd`, `maxretry = 3`,
+  `findtime = 120`, `bantime = 600`); fixed an initial `[ssh]` vs `[sshd]` section-name typo
+- [x] Replayed the Day 3/4 SSH brute-force attack with Hydra against a short invalid-password list
+  to trigger the ban threshold
+- [x] Confirmed the ban server-side: `fail2ban-client status sshd` showed `192.168.56.10` banned
+- [x] Confirmed containment from the attacker's side: a further SSH attempt from Kali returned
+  `Connection refused` instead of reaching the password prompt
+- [x] Identified the underlying mechanism: fail2ban uses an **nftables** backend on Ubuntu 26.04
+  (table `inet f2b-table`, chain `f2b-chain`, rule `tcp dport 22 ip saddr @addr-set-sshd reject
+  with icmp port-unreachable`) rather than legacy iptables
+- [x] Captured the full automated lifecycle in `fail2ban.log`: ban -> automatic unban after the
+  10-minute `bantime` -> renewed attempts -> second ban, with no manual intervention
+- [x] Wrote a short, reusable incident-response runbook (detect -> triage -> contain -> eradicate
+  /verify -> recover -> document) for this alert class
+- [x] Report written and committed: `blue-team/incident-response/incident-response-report.md`,
+  with evidence screenshots for installation, the jail, the replayed attack, the ban, the blocked
+  connection, the nftables rule, and the log cycle
+- [x] `README.md` status table updated to mark Day 6 as done with a link to the report
+- [~] UFW / default-deny firewall policy deliberately **not** added in this pass, to avoid risking
+  an SSH lockout with no out-of-band console recovery plan documented yet (see Recommendations in
+  the report)
+
+### Git commits (Day 6)
+
+- `Add Day 6 incident response report and evidence (fail2ban)` — `blue-team/incident-response/`
+  report and screenshots
+- `Mark Day 6 defense and incident response as done in README`
+
 ## Next steps (updated)
 
-- Day 6: defense and incident response.
 - Day 7: testing, documentation, final report, make the repository public.
+- Possible Day 6 follow-up: add a UFW default-deny policy once an out-of-band console recovery
+  plan is documented, and/or make `bantime` incremental for repeat offenders.
 - Optional follow-up: ingest a full real `eve.json` export from NetStrike-Target (instead of the
   Day 4 sample) once a transfer path (e.g. a VMware shared folder) is set up.
 - Remaining from Day 1: the networking quiz and `docs/networking-notes.md` are still outstanding.
