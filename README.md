@@ -16,7 +16,7 @@ Work in progress (7-day build). Only what is checked below has been implemented 
 | 1 | Isolated network infrastructure | Done, evidence in [docs/network-setup.md](docs/network-setup.md) |
 | 2 | Reconnaissance (Nmap, Wireshark) | Done, report in [red-team/reconnaissance](red-team/reconnaissance/reconnaissance-report.md) |
 | 3 | Controlled attack simulation (DVWA, SSH) | Done, reports in [red-team/sql-injection](red-team/sql-injection/sql-injection-report.md) and [red-team/ssh-bruteforce](red-team/ssh-bruteforce/ssh-bruteforce-report.md) |
-| 4 | Traffic analysis and IDS (Suricata) | Not started |
+| 4 | Traffic analysis and IDS (Suricata) | Done, report in [blue-team/suricata-ids](blue-team/suricata-ids/suricata-ids-report.md) |
 | 5 | Security dashboard (FastAPI, React, SQLite) | Not started |
 | 6 | Defense and incident response | Not started |
 | 7 | Testing, documentation, report | Not started |
